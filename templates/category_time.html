@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="card" style="max-width:1100px;margin:0 auto 18px;">
+    <div style="display:flex;align-items:center;gap:12px;justify-content:space-between">
+      <div>
+        <h3 style="margin:0">Matches Over Time</h3>
+        <div class="muted">View match counts by season or venue</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="muted">Top <input id="topN" value="10" style="width:56px;padding:6px;border-radius:6px;border:1px solid #eee"></label>
+        <label class="muted">Group by 
+          <select id="groupBy" style="padding:6px;border-radius:6px;border:1px solid #eee">
+            <option value="season">Season</option>
+            <option value="venue">Venue</option>
+          </select>
+        </label>
+        <button class="btn" onclick="loadData()">Load</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <canvas id="catTime" style="height:400px"></canvas>
+    </div>
+  </div>
+
+  <script>
+    let chartInstance = null;
+
+    async function loadData(){
+      const top = document.getElementById('topN').value || 10;
+      const groupBy = document.getElementById('groupBy').value || 'season';
+      const res = await fetch(`/api/category-time-data?top=${top}&group_by=${groupBy}`);
+      const j = await res.json();
+      if(j.error){ alert(j.error); return; }
+      
+      if(chartInstance) chartInstance.destroy();
+      
+      const ctx = document.getElementById('catTime').getContext('2d');
+      
+      if(j.group_by === 'season' || j.data) {
+        // Bar chart for seasons
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: j.labels,
+            datasets: [{
+              label: 'Matches',
+              data: j.data,
+              backgroundColor: 'rgba(37,99,235,0.85)',
+              borderColor: 'rgba(37,99,235,1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true }
+            },
+            plugins: {
+              title: {
+                display: true,
+                text: 'Matches per Season'
+              }
+            }
+          }
+        });
+      } else {
+        // Line chart for venues over time
+        const datasets = Object.keys(j.series).map((k, idx) => ({
+          label: k,
+          data: j.series[k],
+          borderColor: ['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd','#8c564b','#e377c2','#7f7f7f','#bcbd22','#17becf'][idx%10],
+          fill: false,
+          tension: 0.15
+        }));
+        
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: j.labels,
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true }
+            },
+            plugins: {
+              title: {
+                display: true,
+                text: 'Matches Over Time by Venue'
+              },
+              legend: {
+                display: true,
+                position: 'right'
+              }
+            }
+          }
+        });
+      }
+    }
+    loadData();
+  </script>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Core scientific stack
+numpy
+pandas
+matplotlib
+seaborn
+plotly
+
+# Machine learning
+scikit-learn
+joblib
+
+# Web app (dashboard)
+flask
+
+# Notebook + Jupyter environment
+jupyter
+jupyterlab
+ipywidgets
+
+# Utilities
+tqdm
+openpyxl

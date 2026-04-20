@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+  <div style="max-width:420px;margin:18px auto">
+    <div class="card center">
+      <h3 style="margin:0 0 8px">Admin Login</h3>
+      <form method="post">
+        <div style="margin-bottom:8px; text-align:left">
+          <label class="muted">Username</label><br>
+          <input name="username" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef8">
+        </div>
+        <div style="margin-bottom:12px; text-align:left">
+          <label class="muted">Password</label><br>
+          <input type="password" name="password" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef8">
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end">
+          <a href="{{ url_for('dashboard') }}" class="btn secondary">Cancel</a>
+          <button class="btn" type="submit">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

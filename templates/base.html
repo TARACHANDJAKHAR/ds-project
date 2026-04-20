@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "Cricket Analytics Dashboard" }}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🏏</div>
+        <div>
+          <div class="title">Cricket Analytics</div>
+          <div class="muted" style="font-size:13px">Match Statistics & Performance Insights</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('matches_page') }}">Matches</a>
+        <a href="{{ url_for('predict_page') }}">Predict Match</a>
+        <a href="{{ url_for('category_time') }}">Matches Over Time</a>
+        <a href="{{ url_for('segmentation') }}">Team Performance</a>
+        <a href="{{ url_for('model_compare') }}">Statistics</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('logout') }}" class="btn secondary">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn">Login</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <div class="footer">Built with Python · Flask · Chart.js · Cricket Data Analytics</div>
+  </div>
+</body>
+</html>

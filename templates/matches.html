@@ -1,0 +1,583 @@
+{% extends "base.html" %}
+{% block body %}
+  <div style="max-width:1400px;margin:0 auto;">
+    <h3 style="margin:0 0 8px">Cricket Matches Database</h3>
+    <div class="muted">Browse and filter matches from the database. Click on any match to view detailed information.</div>
+
+    <!-- Filters -->
+    <div class="card" style="margin-top:20px;margin-bottom:20px">
+      <h4 style="margin:0 0 16px">Filter Matches</h4>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div>
+          <label for="filterSeason" style="display:block;margin-bottom:6px;font-weight:500">Season/Year</label>
+          <select id="filterSeason" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            <option value="">All Seasons</option>
+            {% for season in seasons %}
+              <option value="{{ season }}">{{ season }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="filterTeam" style="display:block;margin-bottom:6px;font-weight:500">Team</label>
+          <select id="filterTeam" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            <option value="">All Teams</option>
+            {% for team in teams %}
+              <option value="{{ team }}">{{ team }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="filterOpponent" style="display:block;margin-bottom:6px;font-weight:500">Opponent</label>
+          <select id="filterOpponent" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            <option value="">All Opponents</option>
+            {% for team in teams %}
+              <option value="{{ team }}">{{ team }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="filterVenue" style="display:block;margin-bottom:6px;font-weight:500">Venue/Ground</label>
+          <select id="filterVenue" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            <option value="">All Venues</option>
+            {% for venue in venues %}
+              <option value="{{ venue }}">{{ venue }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn" onclick="applyFilters()">Apply Filters</button>
+        <button class="btn secondary" onclick="clearFilters()">Clear Filters</button>
+        <button class="btn secondary" onclick="loadAllMatches()">Load All Matches</button>
+      </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" style="display:none;text-align:center;padding:20px">
+      <div>Loading matches...</div>
+    </div>
+
+    <!-- Matches list -->
+    <div id="matchesContainer">
+      <div class="card" style="text-align:center;padding:40px;color:#64748b">
+        <p>Click "Load All Matches" or apply filters to view matches</p>
+      </div>
+    </div>
+
+    <!-- Match detail modal -->
+    <div id="matchModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:1000;overflow-y:auto;padding:20px">
+      <div style="max-width:1200px;margin:0 auto;background:white;border-radius:8px;padding:24px;position:relative">
+        <button onclick="closeMatchModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#64748b">&times;</button>
+        <div id="matchDetailContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allMatches = [];
+
+    async function loadAllMatches() {
+      showLoading(true);
+      try {
+        const response = await fetch('/api/matches-list');
+        const data = await response.json();
+        allMatches = data;
+        displayMatches(data);
+      } catch (error) {
+        showError('Error loading matches: ' + error.message);
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    async function applyFilters() {
+      const filters = {
+        season: document.getElementById('filterSeason').value,
+        team: document.getElementById('filterTeam').value,
+        opponent: document.getElementById('filterOpponent').value,
+        venue: document.getElementById('filterVenue').value
+      };
+
+      showLoading(true);
+      try {
+        const response = await fetch('/api/matches-filter', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(filters)
+        });
+        const data = await response.json();
+        displayMatches(data);
+      } catch (error) {
+        showError('Error filtering matches: ' + error.message);
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    function clearFilters() {
+      document.getElementById('filterSeason').value = '';
+      document.getElementById('filterTeam').value = '';
+      document.getElementById('filterOpponent').value = '';
+      document.getElementById('filterVenue').value = '';
+      document.getElementById('matchesContainer').innerHTML = '<div class="card" style="text-align:center;padding:40px;color:#64748b"><p>Click "Load All Matches" or apply filters to view matches</p></div>';
+    }
+
+    function displayMatches(matches) {
+      const container = document.getElementById('matchesContainer');
+      
+      if (matches.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;padding:40px;color:#64748b"><p>No matches found matching the criteria</p></div>';
+        return;
+      }
+
+      let html = `<div style="margin-bottom:12px;color:#64748b">Showing ${matches.length} match(es)</div>`;
+      html += '<div style="display:grid;gap:12px">';
+
+      matches.forEach(match => {
+        const winner = match.outcome?.winner || match.outcome?.result || 'No result';
+        const date = match.date || 'Unknown date';
+        
+        html += `
+          <div class="card" style="cursor:pointer;transition:all 0.2s" onclick="showMatchDetails('${match.match_id}')" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow=''">
+            <div style="display:grid;grid-template-columns:2fr 1fr 2fr 1fr 1fr;gap:16px;align-items:center">
+              <div>
+                <div style="font-weight:bold;font-size:16px">${match.team1} vs ${match.team2}</div>
+                <div style="font-size:12px;color:#64748b;margin-top:4px">${match.match_type} • ${date}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:#64748b">Venue</div>
+                <div style="font-weight:500">${match.venue}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:#64748b">City</div>
+                <div style="font-weight:500">${match.city}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:#64748b">Season</div>
+                <div style="font-weight:500">${match.season}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:#64748b">Winner</div>
+                <div style="font-weight:bold;color:#10b981">${winner}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    async function showMatchDetails(matchId) {
+      const modal = document.getElementById('matchModal');
+      const content = document.getElementById('matchDetailContent');
+      
+      modal.style.display = 'block';
+      content.innerHTML = '<div style="text-align:center;padding:40px">Loading match details...</div>';
+
+      try {
+        const response = await fetch(`/api/match-details/${matchId}`);
+        const data = await response.json();
+        
+        if (response.ok) {
+          displayMatchDetails(data);
+        } else {
+          content.innerHTML = `<div style="color:red">Error: ${data.error}</div>`;
+        }
+      } catch (error) {
+        content.innerHTML = `<div style="color:red">Error loading match: ${error.message}</div>`;
+      }
+    }
+
+    function displayMatchDetails(data) {
+      const info = data.info || {};
+      const innings = data.innings || [];
+      const teams = info.teams || [];
+      const outcome = info.outcome || {};
+      
+      let html = `
+        <h2 style="margin:0 0 8px">${teams[0] || 'Team 1'} vs ${teams[1] || 'Team 2'}</h2>
+        <div style="color:#64748b;margin-bottom:24px">
+          ${info.match_type || ''} • ${info.season || ''} • ${info.venue || ''} • ${info.city || ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px">
+          <div class="card">
+            <h4 style="margin:0 0 12px">Match Information</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+              <div><strong>Date:</strong> ${info.dates?.[0] || 'Unknown'}</div>
+              <div><strong>Venue:</strong> ${info.venue || 'Unknown'}</div>
+              <div><strong>City:</strong> ${info.city || 'Unknown'}</div>
+              <div><strong>Season:</strong> ${info.season || 'Unknown'}</div>
+              <div><strong>Overs:</strong> ${info.overs || 'Unknown'}</div>
+              <div><strong>Match Type:</strong> ${info.match_type || 'Unknown'}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 12px">Result</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+              ${outcome.winner ? `<div><strong>Winner:</strong> <span style="color:#10b981;font-weight:bold">${outcome.winner}</span></div>` : ''}
+              ${outcome.by ? `<div><strong>Won by:</strong> ${outcome.by.runs || outcome.by.wickets || 'N/A'}</div>` : ''}
+              ${outcome.result ? `<div><strong>Result:</strong> ${outcome.result}</div>` : ''}
+              ${info.player_of_match ? `<div><strong>Player of Match:</strong> ${Array.isArray(info.player_of_match) ? info.player_of_match.join(', ') : info.player_of_match}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Calculate scorecard data
+      function calculateScorecard(innings, allTeams) {
+        const battingStats = {};
+        const battingOrderByInnings = {}; // Track batting order per innings
+        const bowlingStatsByInnings = {}; // Track bowling stats per innings
+        const teamTotals = {};
+        
+        innings.forEach((inning, inningIdx) => {
+          const battingTeam = inning.team || 'Unknown';
+          let totalRuns = 0;
+          let totalWickets = 0;
+          let totalBalls = 0;
+          const overs = inning.overs || [];
+          
+          // Initialize bowling stats and batting order for this innings
+          if (!bowlingStatsByInnings[inningIdx]) {
+            bowlingStatsByInnings[inningIdx] = {};
+          }
+          if (!battingOrderByInnings[inningIdx]) {
+            battingOrderByInnings[inningIdx] = [];
+          }
+          
+          overs.forEach(over => {
+            const deliveries = over.deliveries || [];
+            let overRuns = 0;
+            let overBalls = 0;
+            const overBowlers = new Set();
+            
+            deliveries.forEach(delivery => {
+              const runs = delivery.runs?.batter || delivery.runs?.total || 0;
+              totalRuns += runs;
+              totalBalls++;
+              overRuns += runs;
+              overBalls++;
+              
+              // Track bowler for this over
+              const bowler = delivery.bowler || '';
+              if (bowler) {
+                overBowlers.add(bowler);
+              }
+              
+              // Batting stats
+              const batter = delivery.batter || '';
+              if (batter) {
+                if (!battingStats[batter]) {
+                  battingStats[batter] = {
+                    team: battingTeam,
+                    runs: 0,
+                    balls: 0,
+                    fours: 0,
+                    sixes: 0,
+                    out: false,
+                    dismissal: null
+                  };
+                }
+                
+                // Track batting order - first appearance in this innings
+                if (!battingOrderByInnings[inningIdx].includes(batter)) {
+                  battingOrderByInnings[inningIdx].push(batter);
+                }
+                
+                battingStats[batter].runs += runs;
+                battingStats[batter].balls++;
+                if (runs === 4) battingStats[batter].fours++;
+                if (runs === 6) battingStats[batter].sixes++;
+                
+                // Check for wicket
+                if (delivery.wickets && delivery.wickets.length > 0) {
+                  const wicket = delivery.wickets[0];
+                  if (wicket.player_out === batter) {
+                    battingStats[batter].out = true;
+                    const bowler = delivery.bowler || '';
+                    const kind = wicket.kind || 'out';
+                    if (bowler && kind !== 'run out') {
+                      battingStats[batter].dismissal = `${kind} b ${bowler}`;
+                    } else if (kind === 'run out') {
+                      battingStats[batter].dismissal = 'run out';
+                    } else {
+                      battingStats[batter].dismissal = kind;
+                    }
+                    totalWickets++;
+                  }
+                }
+              }
+              
+              // Bowling stats - bowler is from opposing team
+              if (bowler) {
+                const runsConceded = delivery.runs?.total || 0;
+                if (!bowlingStatsByInnings[inningIdx][bowler]) {
+                  // Find which team this bowler belongs to (opposing team)
+                  const opposingTeam = allTeams.find(t => t !== battingTeam) || 'Unknown';
+                  bowlingStatsByInnings[inningIdx][bowler] = {
+                    team: opposingTeam,
+                    overs: 0,
+                    maidens: 0,
+                    runs: 0,
+                    wickets: 0,
+                    balls: 0
+                  };
+                }
+                bowlingStatsByInnings[inningIdx][bowler].runs += runsConceded;
+                bowlingStatsByInnings[inningIdx][bowler].balls++;
+                
+                // Check for wicket
+                if (delivery.wickets && delivery.wickets.length > 0) {
+                  const wicket = delivery.wickets[0];
+                  if (wicket.kind && wicket.kind !== 'run out') {
+                    bowlingStatsByInnings[inningIdx][bowler].wickets++;
+                  }
+                }
+              }
+            });
+            
+            // Check for maiden over (0 runs in 6 balls by same bowler)
+            if (overRuns === 0 && overBalls === 6 && overBowlers.size === 1) {
+              const bowler = Array.from(overBowlers)[0];
+              if (bowler && bowlingStatsByInnings[inningIdx][bowler]) {
+                bowlingStatsByInnings[inningIdx][bowler].maidens++;
+              }
+            }
+          });
+          
+          // Convert balls to overs for bowlers in this innings
+          Object.keys(bowlingStatsByInnings[inningIdx]).forEach(bowler => {
+            const stats = bowlingStatsByInnings[inningIdx][bowler];
+            stats.overs = Math.floor(stats.balls / 6) + (stats.balls % 6) / 10;
+          });
+          
+          teamTotals[battingTeam] = {
+            runs: totalRuns,
+            wickets: totalWickets,
+            overs: Math.floor(totalBalls / 6) + (totalBalls % 6) / 10
+          };
+        });
+        
+        return { battingStats, battingOrderByInnings, bowlingStatsByInnings, teamTotals };
+      }
+      
+      const scorecard = calculateScorecard(innings, teams);
+      
+      // Display Scorecard
+      if (innings.length > 0) {
+        html += '<h3 style="margin:24px 0 16px">Scorecard</h3>';
+        
+        innings.forEach((inning, idx) => {
+          const team = inning.team || 'Unknown';
+          const teamTotal = scorecard.teamTotals[team] || { runs: 0, wickets: 0, overs: 0 };
+          
+          html += `
+            <div class="card" style="margin-bottom:24px">
+              <h4 style="margin:0 0 16px">${team} - ${teamTotal.runs}/${teamTotal.wickets} (${teamTotal.overs.toFixed(1)} overs)</h4>
+              
+              <div style="margin-bottom:20px">
+                <h5 style="margin:0 0 12px;font-size:14px;color:#64748b">Batting</h5>
+                <table style="width:100%;border-collapse:collapse;font-size:13px">
+                  <thead style="background:#f8f9fa">
+                    <tr>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Batter</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">R</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">B</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">4s</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">6s</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">SR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+          `;
+          
+          // Get batters for this team in batting order (by position)
+          const battingOrder = scorecard.battingOrderByInnings[idx] || [];
+          const teamBatters = battingOrder
+            .map(name => [name, scorecard.battingStats[name]])
+            .filter(([name, stats]) => stats && stats.team === team);
+          
+          teamBatters.forEach(([name, stats]) => {
+            const strikeRate = stats.balls > 0 ? ((stats.runs / stats.balls) * 100).toFixed(2) : '0.00';
+            const notOutMark = stats.out ? '' : ' *';
+            const dismissal = stats.dismissal ? ` ${stats.dismissal}` : '';
+            
+            html += `
+              <tr>
+                <td style="padding:6px;border:1px solid #e5e7eb">${name}${dismissal}${notOutMark}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right;font-weight:bold">${stats.runs}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${stats.balls}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${stats.fours}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${stats.sixes}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${strikeRate}</td>
+              </tr>
+            `;
+          });
+          
+          html += `
+                  </tbody>
+                </table>
+              </div>
+              
+              <div>
+                <h5 style="margin:0 0 12px;font-size:14px;color:#64748b">Bowling</h5>
+                <table style="width:100%;border-collapse:collapse;font-size:13px">
+                  <thead style="background:#f8f9fa">
+                    <tr>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Bowler</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">O</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">M</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">R</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">W</th>
+                      <th style="padding:8px;text-align:right;border:1px solid #e5e7eb">Econ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+          `;
+          
+          // Get bowlers who bowled to this team in this innings
+          const inningsBowlingStats = scorecard.bowlingStatsByInnings[idx] || {};
+          const teamBowlers = Object.entries(inningsBowlingStats)
+            .sort((a, b) => {
+              // Sort by wickets (desc), then by runs (asc)
+              if (b[1].wickets !== a[1].wickets) {
+                return b[1].wickets - a[1].wickets;
+              }
+              return a[1].runs - b[1].runs;
+            });
+          
+          teamBowlers.forEach(([name, stats]) => {
+            const economy = stats.overs > 0 ? (stats.runs / stats.overs).toFixed(2) : '0.00';
+            const oversStr = stats.overs.toFixed(1);
+            
+            html += `
+              <tr>
+                <td style="padding:6px;border:1px solid #e5e7eb">${name}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${oversStr}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${stats.maidens}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${stats.runs}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right;font-weight:bold">${stats.wickets}</td>
+                <td style="padding:6px;border:1px solid #e5e7eb;text-align:right">${economy}</td>
+              </tr>
+            `;
+          });
+          
+          html += `
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // Innings details
+      if (innings.length > 0) {
+        html += '<h3 style="margin:24px 0 16px">Innings Details</h3>';
+        
+        innings.forEach((inning, idx) => {
+          const team = inning.team || 'Unknown';
+          const overs = inning.overs || [];
+          
+          html += `
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="margin:0 0 12px">${team} - Innings ${idx + 1}</h4>
+              
+              <div style="margin-bottom:16px">
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:14px">
+                  <div><strong>Total Overs:</strong> ${overs.length}</div>
+                  <div><strong>Total Deliveries:</strong> ${overs.reduce((sum, over) => sum + (over.deliveries?.length || 0), 0)}</div>
+                </div>
+              </div>
+
+              <div style="max-height:400px;overflow-y:auto">
+                <table style="width:100%;border-collapse:collapse;font-size:12px">
+                  <thead style="background:#f8f9fa;position:sticky;top:0">
+                    <tr>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Over</th>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Ball</th>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Batter</th>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Bowler</th>
+                      <th style="padding:8px;text-align:center;border:1px solid #e5e7eb">Runs</th>
+                      <th style="padding:8px;text-align:left;border:1px solid #e5e7eb">Wicket</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+          `;
+
+          overs.forEach(over => {
+            const overNum = over.over || 0;
+            const deliveries = over.deliveries || [];
+            
+            deliveries.forEach((delivery, ballIdx) => {
+              const batter = delivery.batter || 'N/A';
+              const bowler = delivery.bowler || 'N/A';
+              const runs = delivery.runs?.batter || delivery.runs?.total || 0;
+              const wicket = delivery.wickets?.[0] || null;
+              const ballNum = ballIdx + 1;
+              
+              html += `
+                <tr>
+                  <td style="padding:6px;border:1px solid #e5e7eb">${overNum}</td>
+                  <td style="padding:6px;border:1px solid #e5e7eb">${overNum}.${ballNum}</td>
+                  <td style="padding:6px;border:1px solid #e5e7eb">${batter}</td>
+                  <td style="padding:6px;border:1px solid #e5e7eb">${bowler}</td>
+                  <td style="padding:6px;border:1px solid #e5e7eb;text-align:center;font-weight:bold">${runs}</td>
+                  <td style="padding:6px;border:1px solid #e5e7eb;color:${wicket ? '#ef4444' : '#64748b'}">${wicket ? `${wicket.kind || 'Wicket'} - ${wicket.player_out || ''}` : '-'}</td>
+                </tr>
+              `;
+            });
+          });
+
+          html += `
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('matchDetailContent').innerHTML = html;
+    }
+
+    function closeMatchModal() {
+      document.getElementById('matchModal').style.display = 'none';
+    }
+
+    function showLoading(show) {
+      document.getElementById('loading').style.display = show ? 'block' : 'none';
+    }
+
+    function showError(message) {
+      const container = document.getElementById('matchesContainer');
+      container.innerHTML = `<div class="card" style="background:#fee;color:#c33;padding:16px">Error: ${message}</div>`;
+    }
+
+    // Close modal on outside click
+    document.getElementById('matchModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeMatchModal();
+      }
+    });
+  </script>
+
+  <style>
+    #matchModal {
+      animation: fadeIn 0.2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+{% endblock %}
+

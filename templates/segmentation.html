@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="card" style="max-width:1200px;margin:0 auto;">
+    <h3 style="margin:0 0 8px">Team Performance Segmentation</h3>
+    <div class="muted">View teams segmented by win rate performance (High: >60%, Medium: 40-60%, Low: ≤40%)</div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" onclick="loadCounts()">Show Segment Counts</button>
+      <button class="btn secondary" onclick="loadList('high')">View High Performers</button>
+      <button class="btn secondary" onclick="loadList('medium')">View Medium Performers</button>
+      <button class="btn secondary" onclick="loadList('low')">View Low Performers</button>
+    </div>
+
+    <div id="counts" style="margin-top:12px;background:#fbfdff;padding:12px;border-radius:8px"></div>
+
+    <div class="table-wrap" style="margin-top:12px; display:none" id="tableWrap">
+      <table id="segTable">
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Wins</th>
+            <th>Total Matches</th>
+            <th>Win Rate</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function loadCounts(){
+      const res = await fetch('/api/segmentation-data?mode=count');
+      const j = await res.json();
+      const countsDiv = document.getElementById('counts');
+      countsDiv.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center">
+          <div>
+            <div style="font-size:24px;font-weight:bold;color:#10b981">${j.high}</div>
+            <div class="muted">High Performers<br>(Win Rate > 60%)</div>
+          </div>
+          <div>
+            <div style="font-size:24px;font-weight:bold;color:#f59e0b">${j.medium}</div>
+            <div class="muted">Medium Performers<br>(Win Rate 40-60%)</div>
+          </div>
+          <div>
+            <div style="font-size:24px;font-weight:bold;color:#ef4444">${j.low}</div>
+            <div class="muted">Low Performers<br>(Win Rate ≤ 40%)</div>
+          </div>
+        </div>
+      `;
+    }
+    
+    async function loadList(seg){
+      const res = await fetch(`/api/segmentation-data?mode=list&segment=${seg}`);
+      const j = await res.json();
+      const tbody = document.querySelector('#segTable tbody');
+      tbody.innerHTML = '';
+      
+      if(j.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center">No teams found in this segment</td></tr>';
+      } else {
+        j.forEach(team => {
+          const tr = document.createElement('tr');
+          const winRatePercent = (team.win_rate * 100).toFixed(2);
+          tr.innerHTML = `
+            <td><strong>${team.team}</strong></td>
+            <td>${team.wins}</td>
+            <td>${team.total}</td>
+            <td>${winRatePercent}%</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      document.getElementById('tableWrap').style.display = 'block';
+    }
+    loadCounts();
+  </script>
+{% endblock %}

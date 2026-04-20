@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block body %}
+  <section class="kpi-row">
+    <div class="card">
+      <div class="kpi-label">Total Matches</div>
+      <div class="kpi-value">{{ summary.total_matches|default(0) }}</div>
+      <div class="muted">Matches in dataset</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-label">Total Teams</div>
+      <div class="kpi-value" style="color:var(--accent-2)">{{ summary.total_teams|default(0) }}</div>
+      <div class="muted">Unique teams</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-label">Total Venues</div>
+      <div class="kpi-value">{{ summary.total_venues|default(0) }}</div>
+      <div class="muted">Unique venues</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-label">Completed Matches</div>
+      <div class="kpi-value" style="color:var(--accent-2)">{{ summary.completed_matches|default(0) }}</div>
+      <div class="muted">Matches with result</div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-label">No Result</div>
+      <div class="kpi-value" style="color:var(--danger)">{{ summary.no_result_matches|default(0) }}</div>
+      <div class="muted">Matches without result</div>
+    </div>
+  </section>
+
+  <div class="buttons center" style="margin-bottom:16px">
+    <button class="btn" onclick="location.reload()">Refresh</button>
+    <a class="btn secondary" href="{{ url_for('api_summary') }}" target="_blank">Download Summary</a>
+    <a class="btn secondary" href="{{ url_for('api_matches') }}" target="_blank">Download Matches</a>
+  </div>
+
+  <div class="grid">
+    <div class="chart-box">
+      <div class="chart-title">Matches Per Season</div>
+      <img src="{{ url_for('static', filename='charts/matches_per_season.png') }}" style="width:100%;border-radius:8px" alt="Matches Per Season">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Matches Over Time</div>
+      <img src="{{ url_for('static', filename='charts/matches_over_time.png') }}" style="width:100%;border-radius:8px" alt="Matches Over Time">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Top Teams by Wins</div>
+      <img src="{{ url_for('static', filename='charts/top_teams_wins.png') }}" style="width:100%;border-radius:8px" alt="Top Teams by Wins">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Top Venues</div>
+      <img src="{{ url_for('static', filename='charts/top_venues.png') }}" style="width:100%;border-radius:8px" alt="Top Venues">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Result Types (Bar)</div>
+      <img src="{{ url_for('static', filename='charts/result_types_bar.png') }}" style="width:100%;border-radius:8px" alt="Result Types Bar">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Result Types (Pie)</div>
+      <img src="{{ url_for('static', filename='charts/result_types_pie.png') }}" style="width:100%;border-radius:8px" alt="Result Types Pie">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Top Cities</div>
+      <img src="{{ url_for('static', filename='charts/top_cities.png') }}" style="width:100%;border-radius:8px" alt="Top Cities">
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Win Margin Distribution</div>
+      <img src="{{ url_for('static', filename='charts/win_margin_distribution.png') }}" style="width:100%;border-radius:8px" alt="Win Margin Distribution">
+    </div>
+  </div>
+
+  <div class="chart-box" style="margin-bottom:12px">
+    <div class="chart-title">Season Winner Heatmap</div>
+    <img src="{{ url_for('static', filename='charts/season_winner_heatmap.png') }}" style="width:100%;border-radius:8px" alt="Season Winner Heatmap">
+  </div>
+
+  <div class="table-wrap">
+    <div class="chart-title">Top Teams by Wins</div>
+    <table>
+      <thead><tr><th>Team</th><th>Wins</th></tr></thead>
+      <tbody>
+      {% if summary.top_teams_list %}
+        {% for team in summary.top_teams_list[:10] %}
+          <tr><td>{{ team.team }}</td><td>{{ team.wins }}</td></tr>
+        {% endfor %}
+      {% elif summary.top_5_teams_by_wins %}
+        {% for team, wins in summary.top_5_teams_by_wins.items() %}
+          <tr><td>{{ team }}</td><td>{{ wins }}</td></tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="2">No data available</td></tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px">
+    <div class="chart-title">Top Venues</div>
+    <table>
+      <thead><tr><th>Venue</th><th>Matches</th></tr></thead>
+      <tbody>
+      {% if summary.top_5_venues %}
+        {% for venue, count in summary.top_5_venues.items() %}
+          <tr><td>{{ venue }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="2">No data available</td></tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

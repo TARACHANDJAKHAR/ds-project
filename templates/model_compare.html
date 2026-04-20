@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="card" style="max-width:1200px;margin:0 auto;">
+    <h3 style="margin:0 0 8px">Match Statistics & Analysis</h3>
+    <div class="muted">View comprehensive cricket match statistics and win analysis</div>
+
+    <div style="margin-top:12px">
+      <button class="btn" onclick="loadStats()">Load Statistics</button>
+    </div>
+
+    <div id="statsContainer" style="margin-top:20px"></div>
+  </div>
+
+  <script>
+    async function loadStats(){
+      const res = await fetch('/api/model-comparison');
+      const j = await res.json();
+      const container = document.getElementById('statsContainer');
+      
+      if(j.error) {
+        container.innerHTML = `<div style="color:red;padding:12px">Error: ${j.error}</div>`;
+        return;
+      }
+      
+      const matchStats = j.match_statistics || {};
+      const winAnalysis = j.win_analysis || {};
+      
+      container.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:20px">
+          <div class="card">
+            <h4 style="margin:0 0 12px">Match Statistics</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Total Matches:</span>
+                <strong>${matchStats.total_matches || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Completed Matches:</span>
+                <strong style="color:#10b981">${matchStats.completed_matches || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">No Result Matches:</span>
+                <strong style="color:#ef4444">${matchStats.no_result_matches || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Completion Rate:</span>
+                <strong>${matchStats.completion_rate || 0}%</strong>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h4 style="margin:0 0 12px">Win Analysis</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Wins by Runs:</span>
+                <strong>${winAnalysis.wins_by_runs || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Wins by Wickets:</span>
+                <strong>${winAnalysis.wins_by_wickets || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Avg Runs Margin:</span>
+                <strong>${winAnalysis.avg_runs_margin || 0}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Avg Wickets Margin:</span>
+                <strong>${winAnalysis.avg_wickets_margin || 0}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-top:20px">
+          <h4 style="margin:0 0 12px">Raw Data</h4>
+          <pre id="rawData" style="background:#fbfdff;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px"></pre>
+        </div>
+      `;
+      // Set raw data separately to avoid escaping issues
+      document.getElementById('rawData').textContent = JSON.stringify(j, null, 2);
+    }
+    
+    // Auto-load on page load
+    loadStats();
+  </script>
+{% endblock %}

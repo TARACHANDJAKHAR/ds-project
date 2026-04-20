@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Cricket Analytics Dashboard - Startup Script
+
+echo "========================================="
+echo "Cricket Analytics Dashboard - Starting"
+echo "========================================="
+echo ""
+
+# Step 1: Activate virtual environment
+echo "Step 1: Activating virtual environment..."
+source venv/bin/activate
+
+# Step 2: Install/Update dependencies
+echo "Step 2: Installing dependencies..."
+pip install -r requirements.txt -q
+
+# Step 3: Verify data files
+echo "Step 3: Verifying data files..."
+if [ -f "json_to_csv/matches.csv" ] && [ -f "data/summary.json" ]; then
+    echo "✓ Data files found"
+else
+    echo "✗ Error: Data files not found!"
+    exit 1
+fi
+
+# Step 4: Start Flask application
+echo "Step 4: Starting Flask application..."
+echo ""
+echo "========================================="
+echo "Server starting on http://10.42.0.1:8000"
+echo "========================================="
+echo ""
+echo "Login Credentials:"
+echo "  Username: admin  | Password: admin123"
+echo "  Username: user   | Password: user123"
+echo ""
+echo "Press Ctrl+C to stop the server"
+echo ""
+
+python App.py
