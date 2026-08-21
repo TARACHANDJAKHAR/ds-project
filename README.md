@@ -5,9 +5,9 @@ It allows users to explore historical matches, analyze team statistics, and pred
 
 ## 🚀 Live Demo
 
-**Live Application:** [Coming Soon](REPLACE_WITH_RENDER_URL)
+**Live Application:** [winner-prediction-system.onrender.com](https://winner-prediction-system.onrender.com/)
 
-> The application is deployed on Render and the live URL will be added here after deployment.
+> The application is successfully deployed on Render!
 
 ---
 
