@@ -26,7 +26,7 @@
       const winAnalysis = j.win_analysis || {};
       
       container.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:20px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px">
           <div class="card">
             <h4 style="margin:0 0 12px">Match Statistics</h4>
             <div style="display:flex;flex-direction:column;gap:8px">
@@ -67,6 +67,28 @@
               <div style="display:flex;justify-content:space-between">
                 <span class="muted">Avg Wickets Margin:</span>
                 <strong>${winAnalysis.avg_wickets_margin || 0}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 12px">Model Pipeline Metrics</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Primary Model:</span>
+                <strong style="font-size:11px">${j.model_metrics?.primary_model || 'N/A'}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Accuracy:</span>
+                <strong>${(j.model_metrics?.accuracy * 100).toFixed(1)}%</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Precision:</span>
+                <strong>${(j.model_metrics?.precision * 100).toFixed(1)}%</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">F1 Score:</span>
+                <strong>${(j.model_metrics?.f1_score * 100).toFixed(1)}%</strong>
               </div>
             </div>
           </div>

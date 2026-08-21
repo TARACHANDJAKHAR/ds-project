@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "password": "scrypt:32768:8:1$dBKuCqd8GC6lVg9h$a14a04b41cdd6c04264717947381e99444f20ed05199cfd74b9125e272be7eec1a5d806c9eb72a93ca4433465528af541237a0d9bcbc36fa706c740cea39d88a",
+    "name": "Administrator"
+  },
+  "user": {
+    "password": "scrypt:32768:8:1$qtjfnN6orcBD7xQe$6cf34becde83e4ae08458ee814182aac0215ee8915a87800ee34cd1d7a2698459e8a0694385d842222526a2071b5178e3f58529757a22bc69e4726fb4830d92a",
+    "name": "Test User"
+  }
+}

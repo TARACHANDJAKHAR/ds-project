@@ -14,6 +14,8 @@ catboost
 # Web app (dashboard)
 flask
 flask-login
+werkzeug
+gunicorn
 
 # Notebook + Jupyter environment
 jupyter
@@ -23,3 +25,5 @@ ipywidgets
 # Utilities
 tqdm
 openpyxl
+gunicorn
+werkzeug

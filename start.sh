@@ -28,7 +28,7 @@ fi
 echo "Step 4: Starting Flask application..."
 echo ""
 echo "========================================="
-echo "Server starting on http://10.42.0.1:8000"
+echo "Server starting on http://0.0.0.0:\${PORT:-8000}"
 echo "========================================="
 echo ""
 echo "Login Credentials:"
@@ -38,4 +38,5 @@ echo ""
 echo "Press Ctrl+C to stop the server"
 echo ""
 
-python App.py
+export PORT=${PORT:-8000}
+gunicorn App:app -w 1 -b 0.0.0.0:$PORT

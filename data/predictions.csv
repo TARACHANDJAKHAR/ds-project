@@ -1,0 +1,475 @@
+team1,team2,venue,city,home_advantage,is_neutral_venue,actual_winner,predicted_winner
+United Arab Emirates,Hong Kong,Dubai International Cricket Stadium,Unknown,0,0,United Arab Emirates,United Arab Emirates
+Africa XI,Asia XI,MA Chidambaram Stadium,Chennai,0,0,Asia XI,Asia XI
+India,West Indies,Queen's Park Oval,Port of Spain,0,0,India,India
+Australia,South Africa,WACA Ground,Perth,0,0,South Africa,Australia
+Australia,Sri Lanka,Melbourne Cricket Ground,Unknown,0,0,Sri Lanka,Sri Lanka
+England,Sri Lanka,Old Trafford,Manchester,1,0,Sri Lanka,England
+England,Australia,Rose Bowl,Southampton,0,0,Australia,Australia
+Zimbabwe,Bangladesh,Bangabandhu National Stadium,Dhaka,0,0,Bangladesh,Bangladesh
+South Africa,West Indies,St George's Park,Port Elizabeth,0,0,West Indies,South Africa
+India,West Indies,Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium,Visakhapatnam,0,0,India,India
+Pakistan,Nepal,Multan Cricket Stadium,Multan,0,0,Pakistan,Pakistan
+Australia,West Indies,Manuka Oval,Canberra,0,0,Australia,Australia
+Nepal,Scotland,United Cricket Club Ground,Windhoek,0,0,Scotland,Scotland
+Zimbabwe,India,Harare Sports Club,Harare,0,0,India,India
+Bermuda,Canada,Sedgars Park,Potchefstroom,0,0,Canada,Canada
+Bangladesh,Sri Lanka,Gaddafi Stadium,Lahore,0,0,Sri Lanka,Sri Lanka
+Australia,Pakistan,Dubai International Cricket Stadium,Dubai,0,1,Australia,Australia
+Australia,Zimbabwe,Sydney Cricket Ground,Sydney,1,0,Australia,Australia
+South Africa,Australia,Kingsmead,Durban,0,0,Australia,South Africa
+West Indies,India,Beausejour Stadium,St Lucia,0,0,India,India
+Australia,Pakistan,Sharjah Cricket Stadium,Sharjah,0,0,Australia,Australia
+Pakistan,New Zealand,National Stadium,Karachi,1,0,Pakistan,New Zealand
+Bermuda,Netherlands,Ruaraka Sports Club Ground,Nairobi,0,0,Netherlands,Papua New Guinea
+South Africa,Sri Lanka,Sydney Cricket Ground,Unknown,0,0,South Africa,South Africa
+Nepal,Netherlands,Takashinga Sports Club,Harare,0,0,Netherlands,Netherlands
+Ireland,Pakistan,Adelaide Oval,Unknown,0,0,Pakistan,Pakistan
+Australia,West Indies,Queen's Park (New),St George's,0,0,West Indies,Australia
+Bangladesh,Pakistan,Gaddafi Stadium,Lahore,0,0,Pakistan,Pakistan
+Bangladesh,England,Zahur Ahmed Chowdhury Stadium,Chittagong,0,0,England,England
+New Zealand,Pakistan,Sheikh Zayed Stadium,Abu Dhabi,0,1,New Zealand,Pakistan
+Zimbabwe,India,Harare Sports Club,Unknown,0,0,India,India
+Bermuda,Sri Lanka,Queen's Park Oval,Trinidad,0,0,Sri Lanka,Sri Lanka
+India,Australia,Manuka Oval,Canberra,0,0,India,Australia
+India,England,Arun Jaitley Stadium,Delhi,1,0,India,England
+Papua New Guinea,Namibia,Wanderers Cricket Ground,Windhoek,0,0,Namibia,Namibia
+United Arab Emirates,Ireland,ICC Academy,Dubai,0,1,Ireland,Ireland
+England,New Zealand,Wanderers Stadium,Johannesburg,0,0,New Zealand,New Zealand
+Zimbabwe,Pakistan,Rawalpindi Cricket Stadium,Unknown,0,0,Pakistan,Pakistan
+Bangladesh,New Zealand,The Oval,London,0,0,New Zealand,New Zealand
+Nepal,Oman,Tribhuvan University International Cricket Ground,Kirtipur,0,0,Oman,Nepal
+West Indies,Zimbabwe,Arnos Vale Ground,St Vincent,0,0,West Indies,West Indies
+Bangladesh,Zimbabwe,Shaheed Chandu Stadium,Bogra,0,0,Bangladesh,Bangladesh
+India,England,Headingley,Leeds,0,0,England,India
+Papua New Guinea,United States of America,Affies Park,Windhoek,0,0,Papua New Guinea,United States of America
+New Zealand,Sri Lanka,Sophia Gardens,Cardiff,0,0,New Zealand,New Zealand
+Pakistan,Australia,Melbourne Cricket Ground,Melbourne,0,0,Australia,Australia
+Bangladesh,Netherlands,Zahur Ahmed Chowdhury Stadium,Chittagong,0,0,Bangladesh,Bangladesh
+Scotland,United States of America,Sharjah Cricket Stadium,Sharjah,0,0,United States of America,Scotland
+West Indies,Australia,Warner Park,St Kitts,0,0,Australia,Australia
+England,New Zealand,Seddon Park,Hamilton,0,0,New Zealand,England
+West Indies,Sri Lanka,Providence Stadium,Guyana,0,0,Sri Lanka,West Indies
+India,Pakistan,Old Trafford,Manchester,0,0,India,India
+India,New Zealand,R Premadasa Stadium,Colombo,0,0,India,India
+Netherlands,South Africa,Himachal Pradesh Cricket Association Stadium,Dharamsala,0,0,Netherlands,South Africa
+Pakistan,Bangladesh,Gaddafi Stadium,Lahore,1,0,Pakistan,Pakistan
+England,Sri Lanka,Edgbaston,Birmingham,0,0,England,Sri Lanka
+Australia,Sri Lanka,Adelaide Oval,Unknown,0,0,Australia,Sri Lanka
+Australia,England,Edgbaston,Birmingham,0,0,England,Australia
+United Arab Emirates,Nepal,ICC Academy,Dubai,0,1,Nepal,Nepal
+Scotland,Nepal,Forthill,Dundee,0,0,Nepal,Nepal
+England,Australia,Lord's,London,1,0,Australia,Australia
+Pakistan,Sri Lanka,Sophia Gardens,Cardiff,0,0,Pakistan,Pakistan
+South Africa,Pakistan,Wanderers Stadium,Johannesburg,0,0,South Africa,South Africa
+Australia,Namibia,North West Cricket Stadium,Potchefstroom,0,0,Australia,Australia
+India,South Africa,Green Park,Kanpur,0,0,South Africa,India
+Namibia,Oman,Wanderers Cricket Ground,Windhoek,0,0,Namibia,Netherlands
+England,West Indies,Kensington Oval,Bridgetown,0,0,West Indies,England
+Bangladesh,Zimbabwe,Zahur Ahmed Chowdhury Stadium,Chittagong,0,0,Bangladesh,Bangladesh
+South Africa,Australia,Cazaly's Stadium,Cairns,0,0,South Africa,South Africa
+India,West Indies,MA Chidambaram Stadium,Chennai,1,0,West Indies,India
+Bangladesh,India,Rangiri Dambulla International Stadium,Unknown,0,0,India,India
+Sri Lanka,Kenya,Sharjah Cricket Association Stadium,Sharjah,0,0,Sri Lanka,Sri Lanka
+England,Sri Lanka,The Oval,London,1,0,England,England
+India,West Indies,Kensington Oval,Bridgetown,0,0,West Indies,India
+New Zealand,Pakistan,Sharjah Cricket Stadium,Unknown,0,0,Pakistan,New Zealand
+Oman,Namibia,Dubai International Cricket Stadium,Dubai,0,1,Namibia,Namibia
+Zimbabwe,India,Harare Sports Club,Unknown,0,0,India,India
+Pakistan,India,National Stadium,Karachi,1,0,India,Pakistan
+Nepal,Ireland,Takashinga Sports Club,Harare,0,0,Ireland,Ireland
+Sri Lanka,New Zealand,Goodyear Park,Bloemfontein,0,0,Sri Lanka,New Zealand
+Australia,England,Melbourne Cricket Ground,Unknown,0,0,Australia,Australia
+Bangladesh,England,Shere Bangla National Stadium,Mirpur,0,0,England,England
+England,India,Sophia Gardens,Cardiff,0,0,India,India
+England,Australia,Lord's,London,1,0,England,Australia
+India,Pakistan,Shere Bangla National Stadium,Mirpur,0,0,India,India
+New Zealand,Bangladesh,McLean Park,Napier,0,0,New Zealand,New Zealand
+Australia,Pakistan,Lord's,London,0,0,Australia,Pakistan
+India,Australia,Saurashtra Cricket Association Stadium,Rajkot,0,0,India,Australia
+West Indies,England,Kensington Oval,Barbados,0,0,England,England
+New Zealand,Scotland,University Oval,Dunedin,0,0,New Zealand,New Zealand
+Sri Lanka,India,Rangiri Dambulla International Stadium,Unknown,0,0,India,India
+England,Australia,The Oval,London,1,0,Australia,Australia
+Pakistan,South Africa,Eden Park,Auckland,0,0,Pakistan,Pakistan
+India,New Zealand,Eden Park,Auckland,0,0,New Zealand,India
+Bangladesh,Zimbabwe,Sawai Mansingh Stadium,Jaipur,0,0,Bangladesh,Bangladesh
+Ireland,Zimbabwe,Harare Sports Club,Harare,0,0,Zimbabwe,Ireland
+Ireland,New Zealand,The Village,Dublin,0,0,New Zealand,New Zealand
+Sri Lanka,India,R Premadasa Stadium,Colombo,0,0,India,India
+Sri Lanka,Bangladesh,Pallekele International Cricket Stadium,Unknown,0,0,Bangladesh,Sri Lanka
+Pakistan,India,Dubai International Cricket Stadium,Unknown,0,0,India,Pakistan
+Australia,Pakistan,WACA Ground,Perth,0,0,Australia,Australia
+Ireland,Scotland,Queens Sports Club,Bulawayo,0,0,Scotland,Ireland
+South Africa,India,Newlands,Cape Town,0,0,South Africa,India
+Canada,Kenya,Maple Leaf North-West Ground,Toronto,0,0,Canada,Kenya
+Zimbabwe,India,Harare Sports Club,Unknown,0,0,India,India
+Ireland,Zimbabwe,Harare Sports Club,Harare,0,0,Zimbabwe,Ireland
+Scotland,Netherlands,Queens Sports Club,Bulawayo,0,0,Netherlands,Scotland
+United States of America,Nepal,Moosa Cricket Stadium,Pearland,0,0,United States of America,Nepal
+Pakistan,Zimbabwe,Iqbal Stadium,Faisalabad,0,0,Pakistan,Pakistan
+South Africa,Bangladesh,Wankhede Stadium,Mumbai,0,0,South Africa,South Africa
+India,England,Keenan Stadium,Jamshedpur,0,0,England,India
+Pakistan,West Indies,Multan Cricket Stadium,Multan,0,0,Pakistan,Pakistan
+South Africa,England,SuperSport Park,Centurion,0,0,England,England
+West Indies,Zimbabwe,Arnos Vale Ground,St Vincent,0,0,West Indies,West Indies
+India,West Indies,MA Chidambaram Stadium,Chennai,1,0,West Indies,India
+New Zealand,Zimbabwe,University Oval,Dunedin,0,0,New Zealand,New Zealand
+England,South Africa,National Stadium,Karachi,0,0,South Africa,South Africa
+New Zealand,Pakistan,Eden Park,Auckland,0,0,New Zealand,New Zealand
+India,South Africa,Boland Park,Paarl,0,0,South Africa,India
+Sri Lanka,West Indies,R Premadasa Stadium,Colombo,0,0,Sri Lanka,Sri Lanka
+Sri Lanka,South Africa,Rangiri Dambulla International Stadium,Unknown,0,0,South Africa,Sri Lanka
+United Arab Emirates,Oman,Mulpani Cricket Ground,Kathmandu,0,0,United Arab Emirates,Oman
+Netherlands,South Africa,Punjab Cricket Association Stadium,Chandigarh,0,0,South Africa,South Africa
+South Africa,England,Newlands,Cape Town,0,0,South Africa,South Africa
+Australia,Zimbabwe,Riverway Stadium,Townsville,0,0,Zimbabwe,Australia
+England,South Africa,MA Chidambaram Stadium,Chennai,0,0,England,South Africa
+England,South Africa,The Oval,London,1,0,England,South Africa
+Netherlands,New Zealand,Bay Oval,Mount Maunganui,0,0,New Zealand,New Zealand
+West Indies,Bangladesh,National Cricket Stadium,Grenada,0,0,West Indies,Bangladesh
+Australia,England,Melbourne Cricket Ground,Unknown,0,0,Australia,Australia
+Bangladesh,India,Shere Bangla National Stadium,Mirpur,0,0,India,Bangladesh
+Ireland,South Africa,Civil Service Cricket Club,Belfast,0,0,South Africa,South Africa
+Australia,Pakistan,M Chinnaswamy Stadium,Bengaluru,0,0,Australia,Australia
+Sri Lanka,Pakistan,R Premadasa Stadium,Colombo,0,0,Sri Lanka,Pakistan
+United Arab Emirates,Papua New Guinea,Harare Sports Club,Unknown,0,0,United Arab Emirates,Asia XI
+Australia,New Zealand,St George's Park,Gqeberha,0,0,Australia,Australia
+Bangladesh,Sri Lanka,National Stadium,Karachi,0,0,Sri Lanka,Sri Lanka
+England,West Indies,Trent Bridge,Nottingham,1,0,West Indies,England
+New Zealand,West Indies,Eden Park,Auckland,0,0,West Indies,New Zealand
+South Africa,Sri Lanka,SuperSport Park,Centurion,0,0,South Africa,South Africa
+Bangladesh,Pakistan,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Pakistan
+United States of America,Oman,Moosa Cricket Stadium,Pearland,0,0,United States of America,United States of America
+Scotland,Hong Kong,Grange Cricket Club Ground,Edinburgh,0,0,Scotland,Scotland
+New Zealand,Bangladesh,Basin Reserve,Wellington,0,0,New Zealand,New Zealand
+India,Pakistan,Edgbaston,Birmingham,0,0,India,Pakistan
+South Africa,Canada,Buffalo Park,East London,0,0,South Africa,South Africa
+Australia,Sri Lanka,Bellerive Oval,Hobart,0,0,Sri Lanka,Australia
+Sri Lanka,West Indies,Harare Sports Club,Unknown,0,0,West Indies,Sri Lanka
+South Africa,Pakistan,Willowmoore Park,Benoni,0,0,South Africa,Pakistan
+Zimbabwe,Ireland,Harare Sports Club,Harare,0,0,Ireland,Zimbabwe
+Pakistan,United Arab Emirates,McLean Park,Napier,0,0,Pakistan,Pakistan
+Ireland,Bangladesh,Malahide,Dublin,0,0,Bangladesh,Ireland
+India,South Africa,Civil Service Cricket Club,Belfast,0,0,India,India
+New Zealand,Sri Lanka,University Oval,Dunedin,0,0,New Zealand,Sri Lanka
+India,Australia,Captain Roop Singh Stadium,Gwalior,0,0,India,Australia
+India,Bangladesh,Bangabandhu National Stadium,Dhaka,0,0,India,India
+Australia,India,Sydney Cricket Ground,Unknown,0,0,India,Australia
+England,West Indies,Sir Vivian Richards Stadium,North Sound,0,0,West Indies,England
+Zimbabwe,Sri Lanka,Pallekele International Cricket Stadium,Kandy,0,0,Sri Lanka,Sri Lanka
+Australia,Kenya,M Chinnaswamy Stadium,Bangalore,0,0,Australia,Australia
+Australia,Pakistan,Sharjah Cricket Stadium,Unknown,0,0,Australia,Australia
+England,Ireland,Lord's,London,1,0,England,England
+West Indies,Pakistan,Multan Cricket Stadium,Multan,0,0,Pakistan,Pakistan
+Namibia,Nepal,Tribhuvan University International Cricket Ground,Kirtipur,0,0,Nepal,Namibia
+South Africa,Pakistan,Wanderers Stadium,Johannesburg,0,0,South Africa,South Africa
+Zimbabwe,Pakistan,Harare Sports Club,Unknown,0,0,Zimbabwe,Pakistan
+Sri Lanka,India,R Premadasa Stadium,Colombo,0,0,India,India
+West Indies,Zimbabwe,National Cricket Stadium,Grenada,0,0,West Indies,West Indies
+New Zealand,Australia,Seddon Park,Hamilton,0,0,New Zealand,Australia
+South Africa,Bangladesh,Boland Park,Paarl,0,0,South Africa,South Africa
+Namibia,Oman,Sharjah Cricket Stadium,Sharjah,0,0,Oman,Namibia
+Bangladesh,Sri Lanka,Shere Bangla National Stadium,Mirpur,0,0,Sri Lanka,Sri Lanka
+India,Sri Lanka,The Oval,London,0,0,Sri Lanka,India
+England,New Zealand,Rose Bowl,Southampton,0,0,New Zealand,England
+England,Pakistan,Dubai International Cricket Stadium,Unknown,0,0,England,Pakistan
+United States of America,Namibia,Central Broward Regional Park Stadium Turf Ground,Lauderhill,0,0,United States of America,United States of America
+Australia,West Indies,Wanderers Stadium,Johannesburg,0,0,Australia,Australia
+Australia,Sri Lanka,Melbourne Cricket Ground,Unknown,0,0,Sri Lanka,Sri Lanka
+England,Sri Lanka,The Oval,London,1,0,England,England
+England,Australia,Riverside Ground,Chester-le-Street,0,0,England,Australia
+Scotland,Nepal,Tribhuvan University International Cricket Ground,Kirtipur,0,0,Nepal,Nepal
+Bangladesh,India,Melbourne Cricket Ground,Unknown,0,0,India,India
+West Indies,Netherlands,VRA Cricket Ground,Amstelveen,0,0,West Indies,West Indies
+Zimbabwe,India,Harare Sports Club,Unknown,0,0,India,India
+India,Netherlands,Boland Bank Park,Paarl,0,0,India,India
+United States of America,Nepal,Grand Prairie Stadium,Dallas,0,0,United States of America,Nepal
+South Africa,Australia,Newlands,Cape Town,0,0,South Africa,South Africa
+United States of America,Papua New Guinea,Wanderers Cricket Ground,Windhoek,0,0,United States of America,United States of America
+India,Pakistan,Rangiri Dambulla International Stadium,Unknown,0,0,India,India
+Ireland,Bangladesh,County Ground,Chelmsford,0,0,Bangladesh,Ireland
+Canada,Nepal,Maple Leaf North-West Ground,King City,0,0,Canada,Nepal
+Sri Lanka,Australia,Mahinda Rajapaksa International Cricket Stadium,Hambantota,0,0,Sri Lanka,Australia
+Zimbabwe,Bangladesh,MA Aziz Stadium,Chattogram,0,0,Zimbabwe,Bangladesh
+West Indies,New Zealand,Sabina Park,Jamaica,0,0,West Indies,New Zealand
+Sri Lanka,Pakistan,Rangiri Dambulla International Stadium,Unknown,0,0,Sri Lanka,Sri Lanka
+Namibia,Oman,Forthill,Dundee,0,0,Oman,Namibia
+New Zealand,Australia,Seddon Park,Hamilton,0,0,New Zealand,Australia
+New Zealand,Australia,Eden Park,Auckland,0,0,New Zealand,Australia
+Pakistan,New Zealand,Rangiri Dambulla International Stadium,Dambulla,0,0,New Zealand,Pakistan
+West Indies,Sri Lanka,Queen's Park Oval,Trinidad,0,0,Sri Lanka,Sri Lanka
+Zimbabwe,Pakistan,Harare Sports Club,Unknown,0,0,Pakistan,Pakistan
+Netherlands,Canada,Hazelaarweg,Rotterdam,0,0,Netherlands,Netherlands
+England,India,Lord's,London,1,0,England,India
+Netherlands,Zimbabwe,Harare Sports Club,Harare,0,0,Zimbabwe,Netherlands
+Ireland,Bangladesh,Civil Service Cricket Club,Belfast,0,0,Bangladesh,Ireland
+Scotland,United Arab Emirates,Mannofield Park,Aberdeen,0,0,Scotland,Scotland
+Pakistan,Zimbabwe,National Stadium,Karachi,1,0,Pakistan,Pakistan
+South Africa,New Zealand,Maharashtra Cricket Association Stadium,Pune,0,0,South Africa,New Zealand
+Sri Lanka,Bangladesh,R Premadasa Stadium,Colombo,0,0,Sri Lanka,Sri Lanka
+Ireland,England,Clontarf Cricket Club Ground,Dublin,0,0,England,England
+Australia,England,Melbourne Cricket Ground,Unknown,0,0,Australia,Australia
+New Zealand,England,AMI Stadium,Christchurch,0,0,New Zealand,England
+England,South Africa,Headingley,Leeds,0,0,England,England
+Oman,Nepal,Al Amerat Cricket Ground Oman Cricket (Ministry Turf 1),Al Amarat,0,0,Nepal,Nepal
+Australia,England,Adelaide Oval,Unknown,0,0,Australia,Australia
+India,South Africa,Narendra Modi Stadium,Ahmedabad,0,0,South Africa,India
+Australia,Pakistan,Dubai International Cricket Stadium,Unknown,0,0,Australia,Australia
+Pakistan,Bangladesh,Gaddafi Stadium,Lahore,1,0,Pakistan,Pakistan
+New Zealand,England,Westpac Stadium,Wellington,0,0,New Zealand,New Zealand
+Australia,New Zealand,Sydney Cricket Ground,Unknown,0,0,Australia,Australia
+England,Pakistan,Lord's,London,1,0,England,England
+Bangladesh,Zimbabwe,Harare Sports Club,Harare,0,0,Zimbabwe,Bangladesh
+New Zealand,India,Bay Oval,Mount Maunganui,0,0,New Zealand,New Zealand
+Scotland,New Zealand,Grange Cricket Club Ground,Edinburgh,0,0,New Zealand,New Zealand
+Pakistan,India,Rawalpindi Cricket Stadium,Unknown,0,0,India,Pakistan
+Australia,England,WACA Ground,Perth,0,0,Australia,Australia
+South Africa,Pakistan,Kingsmead,Durban,0,0,Pakistan,South Africa
+England,Australia,Old Trafford,Manchester,1,0,Australia,Australia
+England,Sri Lanka,Westpac Stadium,Wellington,0,0,Sri Lanka,Sri Lanka
+Zimbabwe,Netherlands,Queens Sports Club,Bulawayo,0,0,Zimbabwe,Zimbabwe
+New Zealand,Sri Lanka,Wanderers Stadium,Johannesburg,0,0,New Zealand,New Zealand
+Australia,Pakistan,Gaddafi Stadium,Lahore,0,0,Pakistan,Australia
+India,Pakistan,Green Park,Kanpur,0,0,Pakistan,Pakistan
+West Indies,India,Sir Vivian Richards Stadium,Antigua,0,0,India,India
+Australia,New Zealand,National Cricket Stadium,Grenada,0,0,Australia,Australia
+South Africa,Australia,SuperSport Park,Centurion,0,0,South Africa,South Africa
+Sri Lanka,England,Rangiri Dambulla International Stadium,Unknown,0,0,Sri Lanka,Sri Lanka
+New Zealand,Pakistan,AMI Stadium,Christchurch,0,0,Pakistan,New Zealand
+Bangladesh,England,Shere Bangla National Stadium,Mirpur,0,0,England,England
+India,England,Nehru Stadium,Kochi,0,0,India,India
+Ireland,Scotland,Willowmoore Park,Benoni,0,0,Ireland,Ireland
+Australia,Sri Lanka,Brisbane Cricket Ground,Brisbane,1,0,Australia,Australia
+South Africa,Zimbabwe,Senwes Park,Potchefstroom,0,0,South Africa,South Africa
+Papua New Guinea,United Arab Emirates,Sharjah Cricket Stadium,Sharjah,0,0,United Arab Emirates,United Arab Emirates
+New Zealand,Australia,Westpac Stadium,Wellington,0,0,New Zealand,Australia
+England,Pakistan,Gaddafi Stadium,Lahore,0,0,England,England
+Sri Lanka,India,R Premadasa Stadium,Colombo,0,0,Sri Lanka,India
+New Zealand,Pakistan,Basin Reserve,Wellington,0,0,New Zealand,Pakistan
+Bangladesh,India,R Premadasa Stadium,Colombo,0,0,Bangladesh,India
+Bangladesh,Pakistan,Shere Bangla National Stadium,Mirpur,0,0,Pakistan,Pakistan
+England,Australia,Rose Bowl,Southampton,0,0,England,Australia
+South Africa,India,Kingsmead,Durban,0,0,South Africa,South Africa
+England,Pakistan,Lord's,London,1,0,England,England
+New Zealand,Ireland,The Village,Dublin,0,0,New Zealand,New Zealand
+Australia,South Africa,Harare Sports Club,Unknown,0,0,South Africa,Australia
+Netherlands,Ireland,Sportpark Maarschalkerweerd,Utrecht,0,0,Ireland,Netherlands
+Australia,Sri Lanka,WACA Ground,Perth,0,0,Australia,Sri Lanka
+England,Pakistan,Trent Bridge,Nottingham,1,0,England,England
+Sri Lanka,Ireland,Clontarf Cricket Club Ground,Dublin,0,0,Sri Lanka,Sri Lanka
+Canada,Papua New Guinea,United Cricket Club Ground,Windhoek,0,0,Canada,Asia XI
+India,Pakistan,Sheikh Zayed Stadium,Abu Dhabi,0,1,Pakistan,India
+Sri Lanka,India,R Premadasa Stadium,Colombo,0,0,India,India
+Canada,New Zealand,Willowmoore Park,Benoni,0,0,New Zealand,New Zealand
+West Indies,Australia,Warner Park,St Kitts,0,0,West Indies,Australia
+New Zealand,England,Seddon Park,Hamilton,0,0,New Zealand,New Zealand
+Ireland,Scotland,Malahide,Dublin,0,0,Ireland,Ireland
+India,Sri Lanka,Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium,Visakhapatnam,0,0,India,India
+India,Sri Lanka,Narendra Modi Stadium,Ahmedabad,0,0,India,India
+India,New Zealand,Reliance Stadium,Vadodara,0,0,India,New Zealand
+South Africa,Zimbabwe,Seddon Park,Hamilton,0,0,South Africa,South Africa
+South Africa,England,Riverside Ground,Chester-le-Street,0,0,South Africa,South Africa
+Australia,Sri Lanka,SuperSport Park,Centurion,0,0,Australia,Australia
+Bangladesh,England,MA Aziz Stadium,Chattogram,0,0,England,England
+Sri Lanka,Pakistan,Pallekele International Cricket Stadium,Unknown,0,0,Pakistan,Sri Lanka
+Pakistan,Sri Lanka,Dubai International Cricket Stadium,Unknown,0,0,Pakistan,Sri Lanka
+New Zealand,India,Seddon Park,Hamilton,0,0,New Zealand,India
+South Africa,England,Wanderers Stadium,Johannesburg,0,0,England,England
+Papua New Guinea,Scotland,Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2),Al Amarat,0,0,Scotland,Scotland
+United Arab Emirates,United States of America,Takashinga Sports Club,Harare,0,0,United Arab Emirates,United States of America
+India,South Africa,Rose Bowl,Southampton,0,0,India,India
+England,Sri Lanka,Adelaide Oval,Adelaide,0,0,England,Sri Lanka
+Zimbabwe,Sri Lanka,Harare Sports Club,Unknown,0,0,Sri Lanka,Sri Lanka
+Pakistan,South Africa,Sheikh Zayed Stadium,Abu Dhabi,0,1,South Africa,South Africa
+India,Pakistan,Green Park,Kanpur,0,0,India,Pakistan
+Australia,West Indies,Sydney Cricket Ground,Unknown,0,0,Australia,Australia
+Netherlands,South Africa,Warner Park,St Kitts,0,0,South Africa,South Africa
+Australia,South Africa,Warner Park,St Kitts,0,0,Australia,Australia
+West Indies,Bangladesh,National Cricket Stadium,Grenada,0,0,West Indies,Bangladesh
+South Africa,Zimbabwe,Willowmoore Park,Benoni,0,0,South Africa,South Africa
+Ireland,England,Civil Service Cricket Club,Belfast,0,0,England,England
+Scotland,United Arab Emirates,Grange Cricket Club Ground,Edinburgh,0,0,Scotland,Scotland
+Canada,Kenya,ICC Global Cricket Academy,Dubai,0,1,Kenya,Hong Kong
+India,Pakistan,Punjab Cricket Association Stadium,Chandigarh,0,0,India,India
+New Zealand,South Africa,Eden Park,Auckland,0,0,New Zealand,South Africa
+New Zealand,Pakistan,Basin Reserve,Wellington,0,0,New Zealand,Pakistan
+Ireland,England,Rose Bowl,Southampton,0,0,England,England
+India,England,Maharashtra Cricket Association Stadium,Pune,0,0,India,India
+Bangladesh,Ireland,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Bangladesh
+Bangladesh,South Africa,Shere Bangla National Stadium,Mirpur,0,0,South Africa,South Africa
+Oman,Papua New Guinea,Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2),Al Amarat,0,0,Oman,Oman
+South Africa,Sri Lanka,St George's Park,Port Elizabeth,0,0,South Africa,South Africa
+New Zealand,Australia,Basin Reserve,Wellington,0,0,Australia,Australia
+West Indies,South Africa,Warner Park,St Kitts,0,0,South Africa,South Africa
+Scotland,Pakistan,Grange Cricket Club Ground,Edinburgh,0,0,Pakistan,Pakistan
+England,Zimbabwe,Queens Sports Club,Bulawayo,0,0,England,England
+Australia,New Zealand,Sydney Cricket Ground,Unknown,0,0,Australia,Australia
+West Indies,India,Queen's Park Oval,Trinidad,0,0,India,India
+Bangladesh,India,Queen's Park Oval,Trinidad,0,0,Bangladesh,India
+Zimbabwe,Ireland,Harare Sports Club,Unknown,0,0,Ireland,Zimbabwe
+Canada,Pakistan,R Premadasa Stadium,Colombo,0,0,Pakistan,Pakistan
+Sri Lanka,Kenya,R Premadasa Stadium,Colombo,0,0,Sri Lanka,Zimbabwe
+Pakistan,South Africa,Gaddafi Stadium,Lahore,1,0,Pakistan,South Africa
+Oman,West Indies,Harare Sports Club,Harare,0,0,West Indies,Oman
+Netherlands,Zimbabwe,Sportpark Het Schootsveld,Deventer,0,0,Netherlands,Netherlands
+Bangladesh,Zimbabwe,Sylhet International Cricket Stadium,Sylhet,0,0,Bangladesh,Bangladesh
+Australia,West Indies,Kensington Oval,Bridgetown,0,0,West Indies,Australia
+Australia,England,The Oval,London,0,0,England,Australia
+New Zealand,India,Dubai International Cricket Stadium,Dubai,0,1,India,India
+Bangladesh,New Zealand,University Oval,Dunedin,0,0,New Zealand,New Zealand
+India,Australia,Sydney Cricket Ground,Sydney,0,0,Australia,Australia
+India,England,Barabati Stadium,Cuttack,0,0,India,India
+Scotland,Namibia,United Cricket Club Ground,Windhoek,0,0,Namibia,Scotland
+India,West Indies,Queen's Park Oval,Port of Spain,0,0,India,India
+Kenya,Zimbabwe,Eden Gardens,Kolkata,0,0,Zimbabwe,Zimbabwe
+Australia,Bangladesh,Marrara Cricket Ground,Darwin,0,0,Australia,Australia
+Ireland,Oman,Bulawayo Athletic Club,Bulawayo,0,0,Oman,Ireland
+South Africa,Australia,St George's Park,Port Elizabeth,0,0,South Africa,South Africa
+South Africa,West Indies,Kingsmead,Durban,0,0,South Africa,South Africa
+England,Bangladesh,Trent Bridge,Nottingham,1,0,England,England
+Australia,England,Melbourne Cricket Ground,Unknown,0,0,England,Australia
+United States of America,Oman,Al Amerat Cricket Ground Oman Cricket (Ministry Turf 1),Al Amarat,0,0,Oman,Oman
+England,Australia,Edgbaston,Birmingham,0,0,England,England
+South Africa,New Zealand,Carisbrook,Dunedin,0,0,New Zealand,New Zealand
+India,Sri Lanka,Wanderers Stadium,Johannesburg,0,0,India,India
+England,Australia,Trent Bridge,Nottingham,1,0,Australia,Australia
+West Indies,Sri Lanka,Queen's Park Oval,Trinidad,0,0,West Indies,Sri Lanka
+South Africa,Sri Lanka,Pallekele International Cricket Stadium,Unknown,0,0,South Africa,South Africa
+India,England,Maharashtra Cricket Association Stadium,Pune,0,0,India,India
+Sri Lanka,Australia,Sydney Cricket Ground,Sydney,0,0,Sri Lanka,Australia
+New Zealand,India,Bay Oval,Mount Maunganui,0,0,India,New Zealand
+New Zealand,Bangladesh,University Oval,Dunedin,0,0,New Zealand,New Zealand
+Pakistan,Zimbabwe,Sabina Park,Jamaica,0,0,Pakistan,Pakistan
+England,Bangladesh,The Oval,London,1,0,England,Bangladesh
+West Indies,Australia,Arnos Vale Ground,St Vincent,0,0,Australia,Australia
+South Africa,New Zealand,De Beers Diamond Oval,Kimberley,0,0,New Zealand,South Africa
+Canada,Sri Lanka,Boland Bank Park,Paarl,0,0,Sri Lanka,Sri Lanka
+England,India,The Oval,London,1,0,India,England
+West Indies,Zimbabwe,Arnos Vale Ground,St Vincent,0,0,West Indies,West Indies
+India,Sri Lanka,Eden Gardens,Kolkata,1,0,India,India
+India,Australia,M Chinnaswamy Stadium,Bangalore,0,0,India,Australia
+West Indies,Pakistan,Providence Stadium,Guyana,0,0,Pakistan,West Indies
+Australia,Sri Lanka,The Oval,London,0,0,Australia,Australia
+Bangladesh,West Indies,Sylhet International Cricket Stadium,Sylhet,0,0,Bangladesh,Bangladesh
+Pakistan,South Africa,Iqbal Stadium,Faisalabad,0,0,Pakistan,Pakistan
+England,Pakistan,Sheikh Zayed Stadium,Abu Dhabi,0,1,Pakistan,England
+India,Australia,Arun Jaitley Stadium,Delhi,1,0,Australia,Australia
+England,Sri Lanka,Headingley,Leeds,0,0,Sri Lanka,Sri Lanka
+South Africa,Australia,Sedgars Park,Potchefstroom,0,0,South Africa,South Africa
+England,Pakistan,Lord's,London,1,0,Pakistan,England
+West Indies,Sri Lanka,R Premadasa Stadium,Colombo,0,0,West Indies,Sri Lanka
+Sri Lanka,Pakistan,Rangiri Dambulla International Stadium,Unknown,0,0,Sri Lanka,Sri Lanka
+India,Australia,Rajiv Gandhi International Stadium,Hyderabad,0,0,India,Australia
+Pakistan,Sri Lanka,Sharjah Cricket Stadium,Unknown,0,0,Pakistan,Pakistan
+Ireland,West Indies,Malahide,Dublin,0,0,West Indies,West Indies
+Bangladesh,Sri Lanka,Pallekele International Cricket Stadium,Kandy,0,0,Sri Lanka,Sri Lanka
+Australia,Sri Lanka,R Premadasa Stadium,Colombo,0,0,Sri Lanka,Australia
+Sri Lanka,India,R Premadasa Stadium,Colombo,0,0,Sri Lanka,India
+Bangladesh,Pakistan,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Pakistan
+Bangladesh,Zimbabwe,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Bangladesh
+New Zealand,Bangladesh,University Oval,Dunedin,0,0,New Zealand,New Zealand
+Australia,West Indies,Brabourne Stadium,Mumbai,0,0,West Indies,Australia
+Netherlands,England,VRA Cricket Ground,Amstelveen,0,0,England,England
+New Zealand,Pakistan,McLean Park,Napier,0,0,New Zealand,New Zealand
+Scotland,Namibia,Tribhuvan University International Cricket Ground,Kirtipur,0,0,Scotland,Scotland
+Australia,Pakistan,Brisbane Cricket Ground,Brisbane,1,0,Australia,Australia
+South Africa,Sri Lanka,Narendra Modi Stadium,Ahmedabad,0,0,South Africa,South Africa
+Bangladesh,New Zealand,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Bangladesh
+India,Sri Lanka,Khan Shaheb Osman Ali Stadium,Fatullah,0,0,Sri Lanka,India
+Zimbabwe,India,Harare Sports Club,Unknown,0,0,Zimbabwe,India
+Kenya,Canada,Gymkhana Club Ground,Nairobi,0,0,Kenya,Asia XI
+Hong Kong,Scotland,Sheikh Zayed Stadium,Abu Dhabi,0,1,Hong Kong,Scotland
+Scotland,Oman,Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2),Al Amarat,0,0,Scotland,Oman
+Hong Kong,Pakistan,Dubai International Cricket Stadium,Unknown,0,0,Pakistan,Pakistan
+Pakistan,Bangladesh,National Stadium,Karachi,1,0,Pakistan,Pakistan
+United Arab Emirates,Zimbabwe,Harare Sports Club,Unknown,0,0,United Arab Emirates,Zimbabwe
+Bangladesh,South Africa,Shere Bangla National Stadium,Mirpur,0,0,South Africa,South Africa
+West Indies,Pakistan,Providence Stadium,Guyana,0,0,West Indies,West Indies
+Sri Lanka,England,Mahinda Rajapaksa International Cricket Stadium,Hambantota,0,0,England,Sri Lanka
+India,Australia,Vidarbha Cricket Association Stadium,Nagpur,0,0,India,Australia
+New Zealand,Australia,Westpac Stadium,Wellington,0,0,Australia,Australia
+England,Australia,County Ground,Bristol,0,0,Australia,Australia
+New Zealand,Pakistan,Sheikh Zayed Stadium,Abu Dhabi,0,1,New Zealand,Pakistan
+United Arab Emirates,Nepal,Dubai International Cricket Stadium,Dubai,0,1,United Arab Emirates,Nepal
+Zimbabwe,Sri Lanka,The Oval,London,0,0,Sri Lanka,Sri Lanka
+England,Pakistan,Trent Bridge,Nottingham,1,0,Pakistan,England
+India,New Zealand,Holkar Cricket Stadium,Indore,0,0,India,New Zealand
+Sri Lanka,Australia,Pallekele International Cricket Stadium,Unknown,0,0,Australia,Australia
+India,West Indies,Brian Lara Stadium,Tarouba,0,0,India,India
+Sri Lanka,Bangladesh,Arun Jaitley Stadium,Delhi,0,0,Bangladesh,Sri Lanka
+United States of America,Namibia,Wanderers Cricket Ground,Windhoek,0,0,United States of America,United States of America
+West Indies,England,Kensington Oval,Bridgetown,0,0,England,England
+New Zealand,Australia,The Oval,London,0,0,Australia,New Zealand
+Kenya,Ireland,Mombasa Sports Club Ground,Unknown,0,0,Kenya,Canada
+Bangladesh,Pakistan,Shere Bangla National Stadium,Mirpur,0,0,Pakistan,Pakistan
+India,South Africa,Vidarbha Cricket Association Stadium,Nagpur,0,0,South Africa,India
+England,Namibia,St George's Park,Gqeberha,0,0,England,England
+New Zealand,Australia,Eden Park,Auckland,0,0,New Zealand,Australia
+Sri Lanka,Australia,Pallekele International Cricket Stadium,Kandy,0,0,Sri Lanka,Australia
+Bangladesh,Sri Lanka,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Sri Lanka
+Ireland,Pakistan,Sabina Park,Jamaica,0,0,Ireland,Pakistan
+India,Pakistan,Edgbaston,Birmingham,0,0,India,Pakistan
+United Arab Emirates,Nepal,Tribhuvan University International Cricket Ground,Kirtipur,0,0,Nepal,Nepal
+Ireland,Bangladesh,Castle Avenue,Dublin,0,0,Bangladesh,Bangladesh
+India,West Indies,Old Trafford,Manchester,0,0,India,India
+West Indies,India,Sabina Park,Jamaica,0,0,West Indies,West Indies
+Zimbabwe,Bangladesh,Harare Sports Club,Unknown,0,0,Zimbabwe,Bangladesh
+Scotland,Papua New Guinea,Dubai International Cricket Stadium,Dubai,0,1,Scotland,Asia XI
+West Indies,Australia,Providence Stadium,Guyana,0,0,Australia,Australia
+Sri Lanka,Australia,Rangiri Dambulla International Stadium,Unknown,0,0,Australia,Australia
+Oman,Scotland,Forthill,Dundee,0,0,Scotland,Oman
+West Indies,Australia,Kensington Oval,Bridgetown,0,0,Australia,Australia
+United States of America,United Arab Emirates,Dubai International Cricket Stadium,Dubai,0,1,United States of America,United States of America
+India,South Africa,Newlands,Cape Town,0,0,India,India
+Bangladesh,Zimbabwe,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,Bangladesh
+Papua New Guinea,Nepal,Dubai International Cricket Stadium,Dubai,0,1,Nepal,Nepal
+Scotland,Sri Lanka,Bellerive Oval,Hobart,0,0,Sri Lanka,Sri Lanka
+Zimbabwe,Ireland,Harare Sports Club,Unknown,0,0,Zimbabwe,Zimbabwe
+South Africa,Sri Lanka,Adelaide Oval,Unknown,0,0,South Africa,South Africa
+Ireland,Zimbabwe,Bellerive Oval,Hobart,0,0,Ireland,Zimbabwe
+Canada,Scotland,Maple Leaf North-West Ground,King City,0,0,Scotland,Scotland
+Pakistan,South Africa,Rawalpindi Cricket Stadium,Rawalpindi,0,0,South Africa,Pakistan
+South Africa,Pakistan,SuperSport Park,Centurion,0,0,Pakistan,South Africa
+India,Australia,Perth Stadium,Perth,0,0,Australia,Australia
+New Zealand,Sri Lanka,Sabina Park,Jamaica,0,0,Sri Lanka,New Zealand
+New Zealand,Sri Lanka,Hagley Oval,Christchurch,0,0,New Zealand,New Zealand
+Pakistan,West Indies,Iqbal Stadium,Faisalabad,0,0,Pakistan,Pakistan
+England,Bangladesh,Edgbaston,Birmingham,0,0,England,England
+New Zealand,Sri Lanka,Brabourne Stadium,Mumbai,0,0,Sri Lanka,New Zealand
+New Zealand,West Indies,Seddon Park,Hamilton,0,0,West Indies,New Zealand
+Australia,Pakistan,Sharjah Cricket Stadium,Unknown,0,0,Australia,Australia
+United States of America,Namibia,Wanderers Cricket Ground,Windhoek,0,0,Namibia,United States of America
+Bangladesh,England,Shere Bangla National Stadium,Mirpur,0,0,Bangladesh,England
+South Africa,Sri Lanka,Wanderers Stadium,Johannesburg,0,0,Sri Lanka,South Africa
+India,West Indies,Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium,Visakhapatnam,0,0,India,India
+Bangladesh,Scotland,Saxton Oval,Nelson,0,0,Bangladesh,Bangladesh
+India,Sri Lanka,Queen's Park Oval,Trinidad,0,0,India,India
+India,Pakistan,SuperSport Park,Centurion,0,0,Pakistan,India
+New Zealand,India,Westpac Stadium,Wellington,0,0,India,India
+Australia,Pakistan,Dubai International Cricket Stadium,Dubai,0,1,Australia,Australia
+Pakistan,Sri Lanka,National Stadium,Karachi,1,0,Sri Lanka,Pakistan
+United Arab Emirates,Ireland,ICC Global Cricket Academy,Dubai,0,1,Ireland,Ireland
+Canada,Namibia,Maple Leaf North-West Ground,King City,0,0,Namibia,Namibia
+Australia,England,Sydney Cricket Ground,Unknown,0,0,Australia,Australia
+South Africa,Pakistan,Newlands,Cape Town,0,0,South Africa,South Africa
+Australia,Sri Lanka,Adelaide Oval,Unknown,0,0,Australia,Sri Lanka
+Papua New Guinea,United States of America,Amini Park,Port Moresby,0,0,Papua New Guinea,Papua New Guinea
+West Indies,Australia,Kensington Oval,Barbados,0,0,Australia,Australia
+Australia,South Africa,Sydney Cricket Ground,Unknown,0,0,Australia,Australia
+Australia,Sri Lanka,Sydney Cricket Ground,Unknown,0,0,Sri Lanka,Sri Lanka
+Sri Lanka,England,Pallekele International Cricket Stadium,Unknown,0,0,England,Sri Lanka
+Bangladesh,West Indies,Sheikh Abu Naser Stadium,Khulna,0,0,Bangladesh,Bangladesh
+South Africa,West Indies,Sydney Cricket Ground,Unknown,0,0,South Africa,South Africa
+Pakistan,Sri Lanka,Khan Shaheb Osman Ali Stadium,Fatullah,0,0,Sri Lanka,Pakistan
+South Africa,Australia,Mangaung Oval,Bloemfontein,0,0,Australia,South Africa
+Australia,England,SuperSport Park,Centurion,0,0,Australia,Australia
+New Zealand,England,McLean Park,Napier,0,0,England,New Zealand
+New Zealand,Sri Lanka,Saxton Oval,Nelson,0,0,Sri Lanka,New Zealand
+Bangladesh,Sri Lanka,Shere Bangla National Stadium,Mirpur,0,0,Sri Lanka,Sri Lanka
+India,New Zealand,Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium,Visakhapatnam,0,0,India,New Zealand
+Pakistan,South Africa,Sheikh Zayed Stadium,Abu Dhabi,0,1,Pakistan,South Africa
+England,Sri Lanka,M Chinnaswamy Stadium,Bengaluru,0,0,Sri Lanka,Sri Lanka
+England,South Africa,Mangaung Oval,Bloemfontein,0,0,South Africa,South Africa
+South Africa,Australia,SuperSport Park,Centurion,0,0,Australia,South Africa
+England,Australia,Sophia Gardens,Cardiff,0,0,England,England

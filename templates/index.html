@@ -35,15 +35,15 @@
   <div class="buttons center" style="margin-bottom:16px">
     <button class="btn" onclick="location.reload()">Refresh</button>
     <a class="btn secondary" href="{{ url_for('api_summary') }}" target="_blank">Download Summary</a>
-    <a class="btn secondary" href="{{ url_for('api_matches') }}" target="_blank">Download Matches</a>
+    <a class="btn secondary" href="{{ url_for('api_matches_list') }}" target="_blank">Download Matches</a>
   </div>
 
   <div class="grid">
     <div class="chart-box">
       <div class="chart-title">Matches Per Season</div>
-      <img src="{{ url_for('static', filename='charts/matches_per_season.png') }}" style="width:100%;border-radius:8px" alt="Matches Per Season">
+      <canvas id="seasonChart" width="400" height="250"></canvas>
     </div>
-
+    
     <div class="chart-box">
       <div class="chart-title">Matches Over Time</div>
       <img src="{{ url_for('static', filename='charts/matches_over_time.png') }}" style="width:100%;border-radius:8px" alt="Matches Over Time">
@@ -51,14 +51,14 @@
 
     <div class="chart-box">
       <div class="chart-title">Top Teams by Wins</div>
-      <img src="{{ url_for('static', filename='charts/top_teams_wins.png') }}" style="width:100%;border-radius:8px" alt="Top Teams by Wins">
+      <canvas id="teamChart" width="400" height="250"></canvas>
     </div>
 
     <div class="chart-box">
       <div class="chart-title">Top Venues</div>
-      <img src="{{ url_for('static', filename='charts/top_venues.png') }}" style="width:100%;border-radius:8px" alt="Top Venues">
+      <canvas id="venueChart" width="400" height="250"></canvas>
     </div>
-
+    
     <div class="chart-box">
       <div class="chart-title">Result Types (Bar)</div>
       <img src="{{ url_for('static', filename='charts/result_types_bar.png') }}" style="width:100%;border-radius:8px" alt="Result Types Bar">
@@ -79,11 +79,84 @@
       <img src="{{ url_for('static', filename='charts/win_margin_distribution.png') }}" style="width:100%;border-radius:8px" alt="Win Margin Distribution">
     </div>
   </div>
-
+  
   <div class="chart-box" style="margin-bottom:12px">
     <div class="chart-title">Season Winner Heatmap</div>
     <img src="{{ url_for('static', filename='charts/season_winner_heatmap.png') }}" style="width:100%;border-radius:8px" alt="Season Winner Heatmap">
   </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function() {
+      try {
+        const response = await fetch('/api/dashboard-charts');
+        const data = await response.json();
+        
+        if (data.error) {
+          console.error(data.error);
+          return;
+        }
+
+        // Common Chart.js styling options
+        Chart.defaults.font.family = "'Inter', 'Segoe UI', sans-serif";
+        Chart.defaults.color = "#64748b";
+
+        // Season Chart
+        new Chart(document.getElementById('seasonChart'), {
+          type: 'line',
+          data: {
+            labels: data.seasons.labels,
+            datasets: [{
+              label: 'Matches',
+              data: data.seasons.data,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Team Chart
+        new Chart(document.getElementById('teamChart'), {
+          type: 'bar',
+          data: {
+            labels: data.teams.labels,
+            datasets: [{
+              label: 'Wins',
+              data: data.teams.data,
+              backgroundColor: '#10b981',
+              borderRadius: 4
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Venue Chart
+        new Chart(document.getElementById('venueChart'), {
+          type: 'bar',
+          data: {
+            labels: data.venues.labels,
+            datasets: [{
+              label: 'Matches',
+              data: data.venues.data,
+              backgroundColor: '#f59e0b',
+              borderRadius: 4
+            }]
+          },
+          options: { 
+            responsive: true, 
+            indexAxis: 'y', 
+            plugins: { legend: { display: false } } 
+          }
+        });
+        
+      } catch(e) {
+        console.error("Error loading charts:", e);
+      }
+    });
+  </script>
 
   <div class="table-wrap">
     <div class="chart-title">Top Teams by Wins</div>

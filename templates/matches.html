@@ -79,6 +79,8 @@
 
   <script>
     let allMatches = [];
+    let currentPage = 1;
+    const matchesPerPage = 20;
 
     async function loadAllMatches() {
       showLoading(true);
@@ -123,10 +125,13 @@
       document.getElementById('filterTeam').value = '';
       document.getElementById('filterOpponent').value = '';
       document.getElementById('filterVenue').value = '';
+      currentPage = 1;
       document.getElementById('matchesContainer').innerHTML = '<div class="card" style="text-align:center;padding:40px;color:#64748b"><p>Click "Load All Matches" or apply filters to view matches</p></div>';
     }
 
-    function displayMatches(matches) {
+    function displayMatches(matches, page = 1) {
+      currentPage = page;
+      allMatches = matches;
       const container = document.getElementById('matchesContainer');
       
       if (matches.length === 0) {
@@ -134,10 +139,16 @@
         return;
       }
 
-      let html = `<div style="margin-bottom:12px;color:#64748b">Showing ${matches.length} match(es)</div>`;
+      const totalPages = Math.ceil(matches.length / matchesPerPage);
+      const startIndex = (currentPage - 1) * matchesPerPage;
+      const paginatedMatches = matches.slice(startIndex, startIndex + matchesPerPage);
+
+      let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#64748b">
+                    <span>Showing ${startIndex + 1}-${Math.min(startIndex + matchesPerPage, matches.length)} of ${matches.length} match(es)</span>
+                  </div>`;
       html += '<div style="display:grid;gap:12px">';
 
-      matches.forEach(match => {
+      paginatedMatches.forEach(match => {
         const winner = match.outcome?.winner || match.outcome?.result || 'No result';
         const date = match.date || 'Unknown date';
         
@@ -170,6 +181,19 @@
       });
 
       html += '</div>';
+      
+      // Pagination controls
+      if (totalPages > 1) {
+        html += `<div style="display:flex;justify-content:center;gap:8px;margin-top:20px">`;
+        if (currentPage > 1) {
+          html += `<button class="btn secondary" onclick="displayMatches(allMatches, ${currentPage - 1})">Previous</button>`;
+        }
+        if (currentPage < totalPages) {
+          html += `<button class="btn secondary" onclick="displayMatches(allMatches, ${currentPage + 1})">Next</button>`;
+        }
+        html += `</div>`;
+      }
+      
       container.innerHTML = html;
     }
 
