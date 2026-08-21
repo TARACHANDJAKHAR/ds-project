@@ -1,15 +1,15 @@
 # Core scientific stack
-numpy
-pandas
+numpy==2.4.2
+pandas==3.0.0
 matplotlib
 seaborn
 plotly
 
 # Machine learning
-scikit-learn
+scikit-learn==1.8.0
 joblib
-xgboost
-catboost
+xgboost==3.4.1
+catboost==1.2.10
 
 # Web app (dashboard)
 flask
